@@ -1,18 +1,58 @@
-.searchPage__info {
-    padding: 20px;
+.searchPage {
+  padding-bottom: 60px;
+  min-height: 100vh;
 }
 
-.searchPage__info p {
-    margin-bottom: 10px;
-    font-size: 14px;
+.searchPage__info {
+  padding: 48px 32px 24px;
+}
+
+.searchPage__stayCount {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent-coral);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
 }
 
 .searchPage__info h1 {
-    margin-bottom: 30px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  color: var(--accent-gold);
+  margin-bottom: 28px;
 }
 
-.searchPage__info button {
-    border-radius: 30px;
-    text-transform: inherit;
-    margin: 5px;
+.searchPage__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.searchPage__filters .MuiButton-root {
+  border-radius: 999px !important;
+  text-transform: none !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.85rem !important;
+  font-weight: 500 !important;
+  color: var(--text-secondary) !important;
+  border-color: var(--border-glass) !important;
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease !important;
+  padding: 6px 18px !important;
+}
+
+.searchPage__filters .MuiButton-root:hover {
+  border-color: var(--accent-coral) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 0 12px var(--glow-coral) !important;
+}
+
+@media only screen and (max-width: 812px) {
+  .searchPage__info {
+    padding: 32px 16px 16px;
+  }
 }

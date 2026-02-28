@@ -1,55 +1,138 @@
 .banner {
-    height: 50vh;
-    position: relative;
-    background: url("https://media.cntraveler.com/photos/5db1d0dd11c1e500092e7133/master/pass/airbnb-ski-aspen-28328347.jpg") center center;
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
 }
 
+/* Ken Burns background */
+.banner__bg {
+  position: absolute;
+  inset: -30px;
+  background: url("https://media.cntraveler.com/photos/5db1d0dd11c1e500092e7133/master/pass/airbnb-ski-aspen-28328347.jpg") center center / cover no-repeat;
+  animation: kenBurns 14s ease-in-out infinite alternate;
+  transform-origin: center;
+  z-index: 0;
+}
+
+/* Warm gradient overlay */
+.banner__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(26, 5, 51, 0.90) 0%,
+    rgba(61, 22, 87, 0.65) 55%,
+    rgba(26, 5, 51, 0.45) 100%
+  );
+  z-index: 1;
+}
+
+/* Content wrapper */
+.banner__content {
+  position: relative;
+  z-index: 2;
+  padding: 0 60px;
+  max-width: 580px;
+}
+
+/* Glass info box */
 .banner__info {
-    background-color: black;
-    color: #fff;
-    padding-top: 24vh;
-    padding-left: 50px;
-    padding-right: 50px;
-    padding-bottom: 40px;
-    width: 300px;
+  padding: 42px 48px;
+  border-radius: 20px !important;
+  opacity: 0; /* Set by GSAP */
 }
 
-.banner__search{
-    display: flex;
-    flex-direction: column;
-}
-
-.banner__searchButton {
-    background-color: #fff !important;
-    font-weight: 900  !important;
-    text-transform: inherit !important;
-    color: #ff7779 !important;
-}
-
-
-.banner__info button {
-    background-color: #ff7779;
-    color: #fff;
-    text-transform: inherit;
-    margin-top: 20px;
-    font-weight: 600;
-}
-
-.banner__info button:hover {
-    background-color: #fff;
-    color: #ff7779;
+.banner__info h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+  margin-bottom: 16px;
+  perspective: 600px;
 }
 
 .banner__info h5 {
-    margin-top: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 32px;
 }
 
+.banner__buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Search Dates button */
+.banner__searchButton {
+  border: 1px solid var(--border-glass) !important;
+  color: var(--text-primary) !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  padding: 10px 24px !important;
+  border-radius: 999px !important;
+  backdrop-filter: blur(8px);
+  background: var(--bg-card) !important;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.banner__searchButton:hover {
+  border-color: var(--accent-coral) !important;
+  box-shadow: 0 0 16px var(--glow-coral) !important;
+}
+
+/* Explore Nearby button */
+.banner__exploreButton {
+  background: linear-gradient(135deg, var(--accent-coral), #e86668) !important;
+  color: #fff !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  padding: 10px 28px !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 20px var(--glow-coral) !important;
+  transition: box-shadow 0.3s ease, transform 0.2s ease !important;
+}
+
+.banner__exploreButton:hover {
+  box-shadow: 0 6px 32px var(--glow-coral) !important;
+  transform: translateY(-2px);
+}
+
+/* Scroll hint */
+.banner::after {
+  content: '↓';
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--text-secondary);
+  font-size: 1.4rem;
+  animation: float 2.5s ease-in-out infinite;
+  z-index: 2;
+}
 
 @media only screen and (max-width: 812px) {
-    .banner__info {
-        padding-top: 10vh;        
-        padding-left: 30px;
-        padding-bottom: 40px;
-    }
-}
+  .banner__content {
+    padding: 0 24px;
+  }
 
+  .banner__info {
+    padding: 28px 24px;
+  }
+
+  .banner__info h1 {
+    font-size: 1.6rem;
+  }
+
+  .banner::after {
+    display: none;
+  }
+}

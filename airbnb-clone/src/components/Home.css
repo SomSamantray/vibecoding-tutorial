@@ -1,13 +1,39 @@
+.home {
+  padding-bottom: 60px;
+}
+
 .home__section {
-    display: flex;
-    padding: 30px;
+  padding: 60px 40px 20px;
+}
+
+.home__sectionTitle {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: var(--accent-gold);
+  margin-bottom: 32px;
+  overflow: hidden;
+}
+
+.home__cards {
+  display: flex;
+  gap: 4px;
+  perspective: 1200px;
 }
 
 @media only screen and (max-width: 812px) {
-    .home__section {
-        padding: 0;
-        flex-direction: column;
-    }
- 
-    
- }
+  .home__section {
+    padding: 40px 16px 10px;
+  }
+
+  .home__cards {
+    flex-direction: column;
+    perspective: none;
+    gap: 0;
+  }
+
+  .home__sectionTitle {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+}

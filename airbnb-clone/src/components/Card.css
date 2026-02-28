@@ -1,40 +1,58 @@
 .card {
-    margin: 10px;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0px 6px 18px -9px rgba(0, 0, 0, 0.75);
-    transition: transform 100ms ease-in;
-    cursor: pointer;
+  margin: 10px;
+  border-radius: 18px !important;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0; /* Set by GSAP */
+  transition: box-shadow 0.3s ease;
+  flex: 1;
+  min-width: 280px;
 }
 
 .card:hover {
-    transform: scale(1.07);
+  box-shadow: 0 8px 40px var(--glow-coral) !important;
 }
 
-.card > img {
-    object-fit: fill;
-    min-width: 300px;
-    min-height: 200px;
-    width: 100%;
+.card__imgWrap {
+  overflow: hidden;
+  border-radius: 14px 14px 0 0;
+}
+
+.card__imgWrap img {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  object-fit: cover;
+  transform-origin: center;
+  transition: none; /* Handled by GSAP */
 }
 
 .card__info {
-    margin-top: -9px;
-    border-radius: 10px;
-    padding: 20px;
-    padding-top: 20px;
-    border: 1;
+  padding: 20px 20px 24px;
 }
 
 .card__info h2 {
-    font-size: 18px;
-    font-weight: 600;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
 }
 
-.card__info h4 {
-    font-size: 14px;
-    font-weight: 300;
-    margin-top: 8px;
-    margin-bottom: 8px;
+.card__description {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0 0 12px;
 }
 
+.card__price {
+  display: inline-block;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent-gold);
+  letter-spacing: 0.02em;
+}

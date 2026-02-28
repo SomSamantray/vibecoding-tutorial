@@ -1,50 +1,101 @@
 .search {
- position: absolute;
- top: 35px;
- left: 25%;
- width: 100vw;
+  margin-top: 28px;
+  width: 100%;
 }
 
 .search > h2 {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 559px;
-    padding: 10px;
-    background-color: #fff;
-    /* position: absolute; */
-    left: 0;
-    top: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+  backdrop-filter: blur(8px);
+}
+
+.search > h2 .MuiSvgIcon-root {
+  color: var(--accent-coral);
 }
 
 .search > input {
-    width: 539px;
-    padding: 20px;
-    position: absolute;
-    left: 0;
-    height: 30px;
-    /* top: 400px; */
-    border: none;
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  backdrop-filter: blur(8px);
+  box-sizing: border-box;
 }
 
 .search > input:focus {
-    outline-width: 0;
+  outline: none;
+  border-color: var(--accent-coral);
+  box-shadow: 0 0 0 3px var(--glow-coral);
+}
+
+.search > input::placeholder {
+  color: var(--text-secondary);
 }
 
 .search > button {
-    position: absolute;
-    left: 0;
-    top: 460px;
-    text-transform: inherit !important;
-    background-color: #ff7779;
-    color: #fff;
-    width: 579px;
+  width: 100%;
+  text-transform: none !important;
+  background: linear-gradient(135deg, var(--accent-coral), #e86668) !important;
+  color: #fff !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+  padding: 12px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 20px var(--glow-coral) !important;
+  margin-top: 4px;
 }
 
 .search > button:hover {
-    background-color: #fff;
-    color: #ff7779;
+  box-shadow: 0 6px 30px var(--glow-coral) !important;
 }
 
+/* Override react-date-range styles for dark theme */
+.rdrCalendarWrapper {
+  background: rgba(26, 5, 51, 0.95) !important;
+  border-radius: 12px;
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary) !important;
+  margin-top: 12px;
+  backdrop-filter: blur(12px);
+}
 
+.rdrDayNumber span {
+  color: var(--text-primary) !important;
+}
 
+.rdrDayPassive .rdrDayNumber span {
+  color: var(--text-secondary) !important;
+}
+
+.rdrMonthAndYearPickers select {
+  color: var(--text-primary) !important;
+  background: transparent !important;
+}
+
+.rdrPprevButton i, .rdrNextButton i {
+  border-color: transparent var(--text-primary) transparent transparent !important;
+}
+
+.rdrDayStartPreview, .rdrDayInPreview, .rdrDayEndPreview {
+  border-color: var(--accent-coral) !important;
+}
+
+.rdrSelected, .rdrInRange, .rdrStartEdge, .rdrEndEdge {
+  background: var(--accent-coral) !important;
+}

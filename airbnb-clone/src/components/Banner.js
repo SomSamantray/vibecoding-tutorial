@@ -1,37 +1,52 @@
-import React, { useState } from 'react';
-import "./Banner.css";
-import { Button } from "@material-ui/core";
+import React, { useState, useEffect, useRef } from 'react';
+import './Banner.css';
+import { Button } from '@material-ui/core';
 import Search from './Search';
-import { useHistory } from "react-router-dom";
+import { useHistory } from 'react-router-dom';
+import { initBannerAnimation } from '../animations/gsapAnimations';
 
 function Banner() {
-    const history = useHistory();
-    const [showSearch, setShowSearch] =  useState
-    (false);
+  const history = useHistory();
+  const [showSearch, setShowSearch] = useState(false);
+  const bannerRef = useRef(null);
 
-    return (
-        <div className="banner">
-            <div 
-                className="banner__search">
-                    {showSearch && <Search/>} 
+  useEffect(() => {
+    const cleanup = initBannerAnimation(bannerRef.current);
+    return cleanup;
+  }, []);
 
-                <Button onClick={()=>
-                setShowSearch(!showSearch)}
-                className="banner__searchButton"
-                variant='outlined'>
-                    {showSearch ? "Hide" : "Search Dates"}
-                </Button>
-            </div>
-            <div className="banner__info">
-                <h1>Get out and stretch your imagination</h1>
-                <h5>Plan a different kind of getaway to uncover the hidden gems near you.</h5>
-                <Button onClick={() => history.push("/search")}
-                variant='outlined'>Explore Nearby
-                </Button>
-            </div>
+  return (
+    <div className="banner" ref={bannerRef}>
+      <div className="banner__bg" />
+      <div className="banner__overlay" />
+
+      <div className="banner__content">
+        <div className="banner__info glass-card">
+          <h1>Get out and stretch your imagination</h1>
+          <h5>Plan a different kind of getaway to uncover the hidden gems near you.</h5>
+
+          <div className="banner__buttons">
+            <Button
+              onClick={() => setShowSearch(!showSearch)}
+              className="banner__searchButton"
+              variant="outlined"
+            >
+              {showSearch ? 'Hide' : 'Search Dates'}
+            </Button>
+            <Button
+              onClick={() => history.push('/search')}
+              className="banner__exploreButton"
+              variant="contained"
+            >
+              Explore Nearby
+            </Button>
+          </div>
+
+          {showSearch && <Search />}
         </div>
-     
-    )
+      </div>
+    </div>
+  );
 }
 
 export default Banner;
