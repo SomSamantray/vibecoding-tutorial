@@ -1,0 +1,7 @@
+{
+  "buildCommand": "cd airbnb-clone && npm install --legacy-peer-deps && npm run build",
+  "outputDirectory": "airbnb-clone/build",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
